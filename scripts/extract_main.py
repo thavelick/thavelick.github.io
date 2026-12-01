@@ -3,7 +3,7 @@ import os
 import sys
 
 from bs4 import BeautifulSoup
-from html_to_markdown import convert_to_markdown
+from html_to_markdown import ConversionOptions, HeadingStyle, convert
 
 
 def extract_main_content(file_path):
@@ -92,7 +92,9 @@ def main():
     slug = os.path.splitext(basename)[0]
     front_matter = f"---\ntitle: {title}\npublish_date: {date_str}\ncategories: {categories_list}\nslug: {slug}\n---\n\n"
 
-    markdown_content = convert_to_markdown(str(main_content), heading_style="atx")
+    markdown_content = convert(
+        str(main_content), ConversionOptions(heading_style=HeadingStyle.ATX)
+    ).content
     final_content = front_matter + markdown_content
     with open(output_path, "w", encoding="utf-8") as out_f:
         out_f.write(final_content)
